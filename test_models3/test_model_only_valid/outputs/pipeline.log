@@ -1,0 +1,1875 @@
+2026-05-11 03:27:03,567 [INFO] =================================================================
+2026-05-11 03:27:03,567 [INFO] OSS TTP SURVIVAL ANALYSIS PIPELINE
+2026-05-11 03:27:03,568 [INFO] MODE: FULL DATASET (pre_patched + reactive)
+2026-05-11 03:27:03,568 [INFO] =================================================================
+2026-05-11 03:27:03,568 [INFO] 
+[1/5] PREPROCESSING
+2026-05-11 03:27:03,568 [INFO] Loading C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\cve_enriched_final.csv
+2026-05-11 03:27:03,635 [INFO] Raw: 9015 rows
+2026-05-11 03:27:03,665 [INFO] Deduplication removed 0 rows
+2026-05-11 03:27:03,667 [INFO] Missing-date removal: 0 rows dropped
+2026-05-11 03:27:03,672 [INFO] Zero-duration removal: 0 rows dropped
+2026-05-11 03:27:03,673 [INFO] Duration cap: clamped 138 rows with |TTP| > 730 days to 730 days
+2026-05-11 03:27:03,691 [INFO] Final: 9015 rows | pre_patched: 8736 (96.9%) | reactive: 279 (3.1%)
+  |TTP| min=0.00  median=7.18  mean=50.77  max=730.00 days
+2026-05-11 03:27:03,851 [INFO] 
+[2/5] EMBEDDINGS
+2026-05-11 03:27:13,475 [INFO] Loading embedding model: sentence-transformers/all-MiniLM-L6-v2
+2026-05-11 03:27:13,477 [INFO] No device provided, using cpu
+2026-05-11 03:27:13,741 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:13,760 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:13,880 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:13,880 [WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-11 03:27:13,919 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:13,920 [INFO] Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-05-11 03:27:14,041 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:14,077 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:14,207 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:14,232 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+2026-05-11 03:27:14,353 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:14,390 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:14,516 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:14,571 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:14,707 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:14,848 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:14,871 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:15,116 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:15,267 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:15,398 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:15,531 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:15,675 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:15,697 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:15,820 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:15,843 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:15,969 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:15,992 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:16,124 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:16,141 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:16,277 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-11 03:27:16,428 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-11 03:27:16,650 [INFO] HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-05-11 03:27:16,666 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+2026-05-11 03:27:16,797 [INFO] HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-05-11 03:27:16,808 [INFO] Encoding 9015 descriptions (batch_size=64)…
+2026-05-11 03:28:50,928 [INFO] Embedding shape: (9015, 384)  dtype: float32
+2026-05-11 03:28:50,942 [INFO] Saved embeddings → C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\embeddings\description_embeddings.npy
+2026-05-11 03:28:50,942 [INFO] 
+[3/5] FEATURE ENGINEERING
+2026-05-11 03:28:50,972 [INFO] Structured features: (9015, 36)
+2026-05-11 03:28:51,084 [INFO] PCA-reduced embeddings: 384 → 64 dims (var explained 63.69%)
+2026-05-11 03:28:51,084 [INFO] Full feature matrix (struct + embeddings): (9015, 100)
+2026-05-11 03:28:51,088 [INFO] Temporal split (test_year>=2025): train=5423 val=957 test=2635
+2026-05-11 03:28:51,092 [INFO] 
+[4/5] VISUALISATION
+2026-05-11 03:28:52,234 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\01_ttp_distribution/(png|pdf)
+2026-05-11 03:28:53,876 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\02_ttp_by_cvss_features/(png|pdf)
+2026-05-11 03:28:54,669 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\04_km_pre_patched/(png|pdf)
+2026-05-11 03:28:54,972 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\11_ttp_trend_by_year/(png|pdf)
+2026-05-11 03:28:55,584 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\03_km_attack_vector/(png|pdf)
+2026-05-11 03:28:56,277 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\03b_km_complexity/(png|pdf)
+2026-05-11 03:28:57,041 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\03c_km_cwe/(png|pdf)
+2026-05-11 03:28:57,041 [INFO] 
+[5/5] MODELS
+2026-05-11 03:28:58,361 [INFO] CoxPH fitted in 1.17s  (concordance=0.6388)
+2026-05-11 03:28:58,656 [INFO] CoxPH                                C-index=0.5501  IBS=0.1639  train=1.2s
+2026-05-11 03:28:58,960 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\07a_coxph_importance/(png|pdf)
+2026-05-11 03:30:35,014 [INFO] RSF fitted in 95.98s
+2026-05-11 03:30:35,014 [INFO] Computing RSF permutation importance...
+2026-05-11 03:41:31,182 [INFO] RSF                                  C-index=0.4205  IBS=0.1631  train=96.0s
+2026-05-11 03:41:33,893 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\07b_rsf_importance/(png|pdf)
+2026-05-11 03:41:36,260 [INFO] num_full_subsets = 0
+2026-05-11 03:41:36,260 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:36,260 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:36,260 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:38,284 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:38,284 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:41:38,284 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  20.49071729,
+         0.        ,   0.        , 226.16989107,   0.        ,
+         0.        ,   0.        ,  75.69545604,  47.70911593,
+         0.        ,   0.        ,  38.42945814,   0.        ,
+         0.        ,   0.        ,  33.94708336,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  44.58514638,   0.        ,
+        99.89791994,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  75.68068433,
+        53.83187743,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:41:38,320 [INFO] num_full_subsets = 0
+2026-05-11 03:41:38,320 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:38,320 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:38,320 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:40,398 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:40,398 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:41:40,400 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , 141.50708019,   0.        ,
+        18.46924585,  18.81423248,   0.        ,  65.68968254,
+         0.        ,   0.        ,  88.82813681,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , -91.82850811,   0.        ,
+         0.        ,   0.        ,   4.72225694,   0.        ,
+         0.        ,   0.        ,  56.19935181,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        80.54426904,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  58.21526577,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:41:40,444 [INFO] num_full_subsets = 0
+2026-05-11 03:41:40,444 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:41:40,445 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:41:40,446 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:41:42,513 [INFO] np.sum(w_aug) = np.float64(85.99999999999997)
+2026-05-11 03:41:42,513 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:41:42,513 [INFO] phi = array([  92.05035331,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   35.96410656, -173.97612372,    0.        ,
+          0.        ,  159.06872034,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  109.05345478,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   33.12529272,
+          0.        ,    0.        ,   14.22851293,    0.        ,
+          0.        ,   81.99357866,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   57.22856083,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   63.9575327 ,    0.        ,
+          0.        ,    0.        ])
+2026-05-11 03:41:42,548 [INFO] num_full_subsets = 0
+2026-05-11 03:41:42,548 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:42,549 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:42,550 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:44,631 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:44,631 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:41:44,634 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -67.40196225,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -232.32805822,    0.        ,  582.04113047,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -44.82345795,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -37.75620363,    0.        ,    0.        ,    0.        ,
+        -54.6305441 ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -21.07396278,
+         22.27863438,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -46.57443864,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:41:44,664 [INFO] num_full_subsets = 0
+2026-05-11 03:41:44,664 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:44,664 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:44,666 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:46,757 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:46,757 [INFO] np.sum(self.kernelWeights) = np.float64(1.0)
+2026-05-11 03:41:46,759 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -304.14428346,    0.        ,  -22.01309172,    0.        ,
+          0.        ,  -31.38598034,   52.27758551,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        224.73604466,    0.        ,  -73.03620088,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  111.52019181,
+          0.        ,  -60.22176982,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   63.87870572,
+          0.        ,    0.        ,    0.        ,   15.13162044])
+2026-05-11 03:41:46,790 [INFO] num_full_subsets = 0
+2026-05-11 03:41:46,790 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:41:46,791 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:41:46,792 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:41:48,921 [INFO] np.sum(w_aug) = np.float64(86.0)
+2026-05-11 03:41:48,921 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:41:48,924 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   -3.63964546,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        , -192.2560819 ,    0.        ,    0.        ,
+        127.86553846,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -251.51452806,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  402.71792988,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   20.5509956 ,    0.        ,    0.        ,
+          0.        ,  -32.86653305,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   39.23932573,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ])
+2026-05-11 03:41:48,954 [INFO] num_full_subsets = 0
+2026-05-11 03:41:48,954 [INFO] remaining_weight_vector = array([0.19944333, 0.10088122, 0.06804537, 0.05164158, 0.04181101,
+       0.03526742, 0.03060242, 0.02711183, 0.02440446, 0.0222456 ,
+       0.02048592, 0.01902584, 0.01779648, 0.01674862, 0.01584618,
+       0.01506213, 0.01437578, 0.01377109, 0.01323537, 0.01275851,
+       0.01233232, 0.01195012, 0.0116064 , 0.0112966 , 0.01101687,
+       0.010764  , 0.01053526, 0.01032832, 0.01014119, 0.00997217,
+       0.00981979, 0.0096828 , 0.00956009, 0.00945075, 0.00935395,
+       0.009269  , 0.00919532, 0.00913241, 0.00907984, 0.00903728,
+       0.00900445, 0.00898114, 0.00896722, 0.00896259])
+2026-05-11 03:41:48,955 [INFO] num_paired_subset_sizes = 43
+2026-05-11 03:41:48,956 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:51,083 [INFO] np.sum(w_aug) = np.float64(88.0)
+2026-05-11 03:41:51,083 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:41:51,083 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+         45.00872723,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -272.08934864,    0.        ,  132.59614052,   54.93830176,
+          0.        ,   74.09824451,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -278.66281159,    0.        ,    0.        ,  103.5664285 ,
+         64.90164758,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   47.10842545,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   50.42380406,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:41:51,125 [INFO] num_full_subsets = 0
+2026-05-11 03:41:51,125 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:51,126 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:51,126 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:53,313 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:53,313 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:41:53,313 [INFO] phi = array([   0.        ,    0.        , 1603.5015124 ,    0.        ,
+          0.        ,    0.        ,    0.        ,  110.55011361,
+          0.        ,    0.        ,    0.        ,   21.49346713,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   48.23074336,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   15.89079545,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   59.00890083,    0.        ,    0.        ,
+          0.        ,    0.        ,   38.6895499 ,   26.9617012 ,
+          0.        ,    0.        ,    0.        ,  110.13585371,
+          0.        ,    0.        ,    0.        ,   33.0227916 ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:41:53,347 [INFO] num_full_subsets = 0
+2026-05-11 03:41:53,348 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:53,348 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:53,350 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:55,556 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:55,556 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:41:55,556 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -32.5998039 ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         70.6504635 ,  -25.69387742,    0.        ,    0.        ,
+       -107.05905027,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   29.53687579,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   58.59433864,    0.        ,  124.04221406,
+          0.        ,    0.        ,  -62.7440287 ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         28.70158148,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         17.66393116,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:41:55,590 [INFO] num_full_subsets = 0
+2026-05-11 03:41:55,590 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:41:55,592 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:41:55,593 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:41:57,721 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:41:57,721 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:41:57,721 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   37.90030911,  -24.25811943, -163.84938973,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        , -156.14014911,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -28.49886364,   33.55022391,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         25.49407791,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -23.97358188,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   34.19153094,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   24.90447144,    0.        ])
+2026-05-11 03:41:57,753 [INFO] num_full_subsets = 0
+2026-05-11 03:41:57,753 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:41:57,755 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:41:57,757 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:41:59,921 [INFO] np.sum(w_aug) = np.float64(86.0)
+2026-05-11 03:41:59,921 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:41:59,923 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -50.49351994,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         46.28689985,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        , -230.98962816,    0.        ,
+          0.        ,  -76.9562643 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        350.02805953,    0.        ,  -25.64933641,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         51.68964043,    0.        ,    0.        ,   27.13333053,
+          0.        ,    0.        ,   42.56829842,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   48.09511975,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ])
+2026-05-11 03:41:59,954 [INFO] num_full_subsets = 0
+2026-05-11 03:41:59,954 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:41:59,955 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:41:59,956 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:02,133 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:42:02,133 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:02,133 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -51.84457965,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -62.16032832,    0.        ,  266.57452158,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         95.3186274 ,    0.        , -159.2380072 ,    0.        ,
+          0.        ,    0.        ,    0.        , -102.12328704,
+          0.        ,    0.        ,    0.        ,   66.62257999,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -11.8532939 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -82.68032899,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         59.25011674,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:42:02,166 [INFO] num_full_subsets = 0
+2026-05-11 03:42:02,166 [INFO] remaining_weight_vector = array([0.20082479, 0.10159372, 0.06853544, 0.05202088, 0.04212422,
+       0.0355369 , 0.03084095, 0.02732742, 0.02460247, 0.02242978,
+       0.02065901, 0.01918992, 0.01795315, 0.01689915, 0.0159916 ,
+       0.01520329, 0.01451339, 0.01390574, 0.01336759, 0.01288876,
+       0.01246099, 0.01207757, 0.01173297, 0.01142257, 0.01114254,
+       0.01088962, 0.01066107, 0.01045456, 0.01026809, 0.01009996,
+       0.00994869, 0.00981303, 0.00969188, 0.00958431, 0.00948952,
+       0.00940683, 0.00933564, 0.00927547, 0.00922593, 0.00918667,
+       0.00915744, 0.00913806, 0.0091284 ])
+2026-05-11 03:42:02,166 [INFO] num_paired_subset_sizes = 43
+2026-05-11 03:42:02,168 [INFO] weight_left = np.float64(0.9999999999999997)
+2026-05-11 03:42:04,402 [INFO] np.sum(w_aug) = np.float64(86.99999999999997)
+2026-05-11 03:42:04,402 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999993)
+2026-05-11 03:42:04,402 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  254.21864337,    0.        , -388.38253545,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  100.1387859 ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         25.22334189,    0.        ,    0.        ,    0.        ,
+          0.        ,    5.68258701,    0.        ,   45.49198444,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   68.2606487 ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   36.61829256,
+          0.        ,   23.90856973,    0.        ,    0.        ,
+         22.18293954,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ])
+2026-05-11 03:42:04,450 [INFO] num_full_subsets = 0
+2026-05-11 03:42:04,450 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:04,450 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:04,454 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:06,615 [INFO] np.sum(w_aug) = np.float64(84.99999999999997)
+2026-05-11 03:42:06,615 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:06,615 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  30.42982137,   0.        ,   0.        ,
+         0.        ,   0.        , 131.12865159,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  86.64801209,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  79.64304306,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  41.16329105,   0.        ,
+         0.        ,   0.        ,  61.08252949,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   6.78748842,   0.        ,  56.60257495,
+         0.        ,   0.        ,  50.43434471,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  29.59770439,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ])
+2026-05-11 03:42:06,647 [INFO] num_full_subsets = 0
+2026-05-11 03:42:06,647 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:06,647 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:06,647 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:08,775 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:42:08,775 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:08,775 [INFO] phi = array([  54.04189538,    0.        , 2131.61972596,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   58.71008839,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -235.93727035,    0.        ,    0.        ,  497.95405373,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         63.25730168,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        333.6131261 ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        , -216.54476145,    0.        ,
+          0.        ,    0.        ,    0.        ,   47.87497347,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    7.5014684 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:42:08,819 [INFO] num_full_subsets = 0
+2026-05-11 03:42:08,820 [INFO] remaining_weight_vector = array([0.19944333, 0.10088122, 0.06804537, 0.05164158, 0.04181101,
+       0.03526742, 0.03060242, 0.02711183, 0.02440446, 0.0222456 ,
+       0.02048592, 0.01902584, 0.01779648, 0.01674862, 0.01584618,
+       0.01506213, 0.01437578, 0.01377109, 0.01323537, 0.01275851,
+       0.01233232, 0.01195012, 0.0116064 , 0.0112966 , 0.01101687,
+       0.010764  , 0.01053526, 0.01032832, 0.01014119, 0.00997217,
+       0.00981979, 0.0096828 , 0.00956009, 0.00945075, 0.00935395,
+       0.009269  , 0.00919532, 0.00913241, 0.00907984, 0.00903728,
+       0.00900445, 0.00898114, 0.00896722, 0.00896259])
+2026-05-11 03:42:08,820 [INFO] num_paired_subset_sizes = 43
+2026-05-11 03:42:08,822 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:10,947 [INFO] np.sum(w_aug) = np.float64(87.99999999999999)
+2026-05-11 03:42:10,947 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:10,947 [INFO] phi = array([   0.        ,    0.        , 1622.54217537,    5.21781741,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -75.47246339,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        , -127.70389686,    0.        ,    0.        ,
+          0.        ,    0.        , -123.82050193,    0.        ,
+       -440.08616089,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         -6.97249592,    0.        ,  -98.70034466,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -33.2883099 ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   15.76380864,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:42:10,980 [INFO] num_full_subsets = 0
+2026-05-11 03:42:10,980 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:10,981 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:10,982 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:13,151 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:42:13,151 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:13,151 [INFO] phi = array([  59.28021032,    0.        ,  -41.53464533,  -58.2269701 ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -141.09040369,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  137.88652879,    0.        ,    0.        ,
+          0.        ,    0.        ,  -74.89529719,    0.        ,
+          0.        ,    0.        ,   77.12591625,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         96.00384204,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -44.24589727,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   56.91327336,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:42:13,184 [INFO] num_full_subsets = 0
+2026-05-11 03:42:13,184 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:13,184 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:13,188 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:15,256 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:15,256 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:15,260 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        73.72373319,   0.        ,  24.1183168 ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        73.09195128,   0.        ,   0.        ,  47.76648303,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  57.99205122,   0.        ,   0.        ,
+         0.        ,   0.        , 220.27213727,   0.        ,
+       121.6652829 ,   0.        ,   0.        ,  77.85908687,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  23.58914145,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        65.53999878,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:42:15,290 [INFO] num_full_subsets = 0
+2026-05-11 03:42:15,290 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:15,290 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:15,291 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:17,495 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:42:17,495 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:17,495 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  21.20670846,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  59.02380899,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        , 121.80006838, 101.50962432,   0.        ,
+         0.        ,  25.01868383, 139.32910417,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  95.40096657,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  46.58029611,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        17.35694235,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        57.60893624])
+2026-05-11 03:42:17,541 [INFO] num_full_subsets = 0
+2026-05-11 03:42:17,541 [INFO] remaining_weight_vector = array([0.19986541, 0.10108136, 0.06817115, 0.05172987, 0.04187656,
+       0.03531758, 0.03064139, 0.02714222, 0.02442799, 0.02226349,
+       0.02049902, 0.0190348 , 0.01780178, 0.01675062, 0.01584519,
+       0.01505835, 0.01436941, 0.01376225, 0.01322418, 0.01274504,
+       0.01231664, 0.01193226, 0.0115864 , 0.01127446, 0.0109926 ,
+       0.01073758, 0.01050666, 0.01029752, 0.01010814, 0.00993681,
+       0.00978207, 0.00964263, 0.0095174 , 0.00940543, 0.0093059 ,
+       0.00921811, 0.00914145, 0.00907542, 0.00901957, 0.00897355,
+       0.00893707, 0.00890991, 0.00889189, 0.00888291])
+2026-05-11 03:42:17,541 [INFO] num_paired_subset_sizes = 44
+2026-05-11 03:42:17,541 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:19,794 [INFO] np.sum(w_aug) = np.float64(89.0)
+2026-05-11 03:42:19,794 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:19,794 [INFO] phi = array([  54.88744423,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        , -172.6889273 ,    0.        ,    0.        ,
+        108.5001922 ,    0.        ,    0.        ,    0.        ,
+         38.02947927,  -88.45019749,    0.        ,  -48.94477525,
+          0.        ,    0.        ,    0.        ,   13.21007167,
+         79.06095508,    0.        ,    0.        ,    0.        ,
+         35.29403432,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   21.12939415,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:42:19,828 [INFO] num_full_subsets = 0
+2026-05-11 03:42:19,828 [INFO] remaining_weight_vector = array([0.19852751, 0.10039175, 0.06769712, 0.05136322, 0.041574  ,
+       0.03505744, 0.03041127, 0.02693437, 0.02423724, 0.02208619,
+       0.02033251, 0.01887708, 0.0176513 , 0.01660615, 0.01570573,
+       0.0149231 , 0.01423767, 0.01363345, 0.01309781, 0.01262068,
+       0.01219389, 0.01181079, 0.0114659 , 0.01115464, 0.0108732 ,
+       0.01061836, 0.01038739, 0.01017797, 0.0099881 , 0.00981608,
+       0.00966044, 0.00951991, 0.00939338, 0.00927991, 0.00917867,
+       0.00908897, 0.00901017, 0.00894178, 0.00888333, 0.00883447,
+       0.0087949 , 0.00876436, 0.00874268, 0.00872972, 0.00872541])
+2026-05-11 03:42:19,828 [INFO] num_paired_subset_sizes = 44
+2026-05-11 03:42:19,828 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:22,038 [INFO] np.sum(w_aug) = np.float64(89.99999999999999)
+2026-05-11 03:42:22,038 [INFO] np.sum(self.kernelWeights) = np.float64(1.0)
+2026-05-11 03:42:22,038 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  45.79809001,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+       238.99316806,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        , 163.39300401,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  52.11566337,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        , 135.52808259, 155.35406299,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  20.87634546,   0.        ,
+         0.        ,   0.        ,  64.88237887,   0.        ,
+        31.73841753,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  50.90642728,
+         0.        ,   0.        ])
+2026-05-11 03:42:22,072 [INFO] num_full_subsets = 0
+2026-05-11 03:42:22,073 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:22,073 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:22,074 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:24,175 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:42:24,175 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:24,175 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  14.09467963,   0.        ,
+        15.00714686,   0.        ,   0.        ,  22.26637744,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  22.48671562,   0.        ,
+         0.        ,   0.        ,  28.9701104 ,   0.        ,
+         0.        ,   7.56247594,   0.        ,   2.82785875,
+       287.69627308,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   4.01588287,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         7.36644276,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:42:24,207 [INFO] num_full_subsets = 0
+2026-05-11 03:42:24,208 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:24,208 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:24,209 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:26,292 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:26,292 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:26,292 [INFO] phi = array([   0.        ,  -58.16533142,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        , -114.71063932,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -28.18908387,
+          0.        ,   39.00965182,    0.        ,  233.19598038,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   15.85933261,    0.        ,  134.25341781,
+          0.        ,   50.05178121,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   72.09418672,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -23.82795744,    0.        ,    0.        ])
+2026-05-11 03:42:26,325 [INFO] num_full_subsets = 0
+2026-05-11 03:42:26,325 [INFO] remaining_weight_vector = array([0.19986541, 0.10108136, 0.06817115, 0.05172987, 0.04187656,
+       0.03531758, 0.03064139, 0.02714222, 0.02442799, 0.02226349,
+       0.02049902, 0.0190348 , 0.01780178, 0.01675062, 0.01584519,
+       0.01505835, 0.01436941, 0.01376225, 0.01322418, 0.01274504,
+       0.01231664, 0.01193226, 0.0115864 , 0.01127446, 0.0109926 ,
+       0.01073758, 0.01050666, 0.01029752, 0.01010814, 0.00993681,
+       0.00978207, 0.00964263, 0.0095174 , 0.00940543, 0.0093059 ,
+       0.00921811, 0.00914145, 0.00907542, 0.00901957, 0.00897355,
+       0.00893707, 0.00890991, 0.00889189, 0.00888291])
+2026-05-11 03:42:26,325 [INFO] num_paired_subset_sizes = 44
+2026-05-11 03:42:26,326 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:28,471 [INFO] np.sum(w_aug) = np.float64(89.0)
+2026-05-11 03:42:28,471 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:28,478 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   56.69469908,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   24.19434168,    0.        ,
+       -110.93063629,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -34.67061779,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        , -145.25823627,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  363.55647386,    0.        ,    0.        ,
+          0.        ,   43.72804485,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   31.48205356,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   59.67528969,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -17.48077453,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:42:28,508 [INFO] num_full_subsets = 0
+2026-05-11 03:42:28,508 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:42:28,508 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:28,510 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:30,735 [INFO] np.sum(w_aug) = np.float64(85.99999999999997)
+2026-05-11 03:42:30,735 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:30,735 [INFO] phi = array([   0.        ,    0.        , 1910.05580601,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        127.84208916,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   54.70648173,    0.        ,   28.07653607,
+         35.34393146,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  128.10044661,   88.14329546,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   74.19733754,  129.21991727,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         25.32257685,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ])
+2026-05-11 03:42:30,770 [INFO] num_full_subsets = 0
+2026-05-11 03:42:30,770 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:30,770 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:30,770 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:32,900 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:32,900 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:32,903 [INFO] phi = array([   0.        ,    0.        ,  -70.63406502,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  104.46835949,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+       -264.34106515,    0.        ,    0.        ,  193.35392146,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        , -185.60862491,    0.        ,    0.        ,
+          0.        ,    0.        , -121.34319897,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         69.12106607,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    1.04696048,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -16.18602473,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ])
+2026-05-11 03:42:32,931 [INFO] num_full_subsets = 0
+2026-05-11 03:42:32,931 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:32,932 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:32,933 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:35,087 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:42:35,087 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:35,087 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  42.87222566,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        , 863.246021  ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , -13.88730638,   0.        ,
+         0.        ,   0.        ,   0.        , 242.84468282,
+         0.        ,   0.        ,   2.33392764,  76.78592594,
+         0.        ,   0.        , 255.01393926,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  42.22889447,   7.11374778,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ])
+2026-05-11 03:42:35,119 [INFO] num_full_subsets = 0
+2026-05-11 03:42:35,120 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:35,120 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:35,121 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:37,258 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:37,258 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:37,258 [INFO] phi = array([ 0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  9.24700989e+01,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        6.75964464e+00,  0.00000000e+00,  0.00000000e+00,  1.29345406e+02,
+        0.00000000e+00,  0.00000000e+00,  8.72695557e-03,  0.00000000e+00,
+       -3.27582757e+02,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  3.74670885e+01,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  1.26063505e+01,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  3.79541657e+01,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        3.76902546e+01,  9.82584851e+01,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00])
+2026-05-11 03:42:37,289 [INFO] num_full_subsets = 0
+2026-05-11 03:42:37,290 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:37,290 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:37,292 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:39,401 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:42:39,401 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:39,401 [INFO] phi = array([ 10.71560235,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  47.76477615, 353.61938999,
+         0.        ,  12.67762505,   0.        ,   0.        ,
+         0.        ,   0.        ,  13.89300326,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  11.44377076,   0.        ,
+        13.95055224,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  21.6749025 ,  25.59391723,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  53.0333293 ,   0.        ,
+         0.        ])
+2026-05-11 03:42:39,454 [INFO] num_full_subsets = 0
+2026-05-11 03:42:39,454 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:42:39,454 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:39,454 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:41,588 [INFO] np.sum(w_aug) = np.float64(85.99999999999999)
+2026-05-11 03:42:41,588 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:41,590 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   38.44695161,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -30.91066672,    0.        , -213.93601596,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -13.61720163,    0.        ,
+          0.        ,  -51.01839811,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        -33.42684023,    0.        ,    0.        ,   72.16492875,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -16.27564702,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   86.80085724,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  -26.05111288])
+2026-05-11 03:42:41,621 [INFO] num_full_subsets = 0
+2026-05-11 03:42:41,622 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:42:41,622 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:41,625 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:43,780 [INFO] np.sum(w_aug) = np.float64(85.99999999999999)
+2026-05-11 03:42:43,780 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:43,782 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        26.46007894,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+       -32.95349973, -38.06862531,  67.49899089,   0.        ,
+         0.        ,   0.        ,   0.        , -42.31187365,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   7.06718607,   0.        ,
+        41.25851775,   0.        ,   0.        ,   0.        ,
+        33.54902756,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  26.42333018,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , -61.04315494,   0.        ,
+         0.        ,   0.        ])
+2026-05-11 03:42:43,814 [INFO] num_full_subsets = 0
+2026-05-11 03:42:43,815 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:43,815 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:43,816 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:45,999 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:42:45,999 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:45,999 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  14.6798269 ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  24.76623642,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        28.78364422,  21.21859766,   0.        , 156.02087667,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  28.07992991,   0.        ,   0.        ,
+         0.        ,   0.        , 119.32688606,   0.        ,
+         0.        ,   0.        ,  55.13592349,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  16.41135462,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   5.12042523,   0.        ,   0.        ])
+2026-05-11 03:42:46,030 [INFO] num_full_subsets = 0
+2026-05-11 03:42:46,030 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:46,030 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:46,032 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:48,142 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:42:48,142 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:48,142 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  41.12419476,
+         0.        ,   0.        , -98.52345171,   0.        ,
+        48.89845261,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  24.2440254 ,   0.        ,
+         0.        ,  94.61535496,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        , 145.75349111,
+        40.49739182,   0.        ,   0.        ,  36.52136963,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  54.6651532 ,   0.        ,   0.        ,
+        14.326584  ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:42:48,174 [INFO] num_full_subsets = 0
+2026-05-11 03:42:48,174 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:48,174 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:48,176 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:50,261 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:50,261 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:42:50,261 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  17.6458392 ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , 539.1423079 ,   0.        ,
+         0.        ,  28.02046824,  62.43007155,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        , -79.89330198,   0.        ,
+         0.        ,   0.        ,   0.        ,  19.46915105,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   4.61217314,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  49.203004  ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        32.1916518 ,   0.        ,   0.        ,  25.04490959])
+2026-05-11 03:42:50,293 [INFO] num_full_subsets = 0
+2026-05-11 03:42:50,293 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:42:50,293 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:50,297 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:52,386 [INFO] np.sum(w_aug) = np.float64(85.99999999999999)
+2026-05-11 03:42:52,386 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:52,386 [INFO] phi = array([34.6538176 ,  0.        ,  0.        , 34.32674638,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        , 47.15678768,  0.        ,
+        0.        ,  0.        ,  0.        , 22.35274703,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        4.55385456,  0.        ,  0.        ,  0.        , 37.64463965,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        , 77.31476493,  0.        ,
+       74.12595056,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        , 34.3295694 ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        , 61.5329696 ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ,  0.        ,  0.        ,  0.        ,  0.        ,
+        0.        ])
+2026-05-11 03:42:52,429 [INFO] num_full_subsets = 0
+2026-05-11 03:42:52,429 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:52,429 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:52,429 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:54,524 [INFO] np.sum(w_aug) = np.float64(85.0)
+2026-05-11 03:42:54,524 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:54,524 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  33.83129683,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  31.66381958, 151.56598981,
+         0.        ,   0.        ,   0.        ,  20.53892279,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  27.2800395 ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  59.35053687,
+         0.        ,   0.        ,   0.        ,  97.41312947,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   4.3351614 ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  47.64116398,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  98.45436023,   0.        ,   0.        ,
+         0.        ])
+2026-05-11 03:42:54,555 [INFO] num_full_subsets = 0
+2026-05-11 03:42:54,555 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:42:54,555 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:42:54,555 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:42:56,620 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:42:56,620 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:42:56,620 [INFO] phi = array([ -16.27903227,    0.        ,  -13.9069202 ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -36.05706415,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -45.16238642,    0.        ,
+          0.        ,  -18.74775788,    0.        ,  -98.11986363,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -35.07750611,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        , -123.30227533,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -14.44059845,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  -24.85624222,    0.        ])
+2026-05-11 03:42:56,664 [INFO] num_full_subsets = 0
+2026-05-11 03:42:56,664 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:42:56,664 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:42:56,668 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:42:58,858 [INFO] np.sum(w_aug) = np.float64(85.0)
+2026-05-11 03:42:58,858 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:42:58,858 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  15.59212152,  22.01733966,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        , 198.29688879,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        38.16458483,   0.        ,  24.37421415,  28.43047104,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   8.68582921,   0.        , 252.53293459,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  39.74092046,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  18.38374583,   0.        ,
+         0.        ])
+2026-05-11 03:42:58,891 [INFO] num_full_subsets = 0
+2026-05-11 03:42:58,891 [INFO] remaining_weight_vector = array([0.20082479, 0.10159372, 0.06853544, 0.05202088, 0.04212422,
+       0.0355369 , 0.03084095, 0.02732742, 0.02460247, 0.02242978,
+       0.02065901, 0.01918992, 0.01795315, 0.01689915, 0.0159916 ,
+       0.01520329, 0.01451339, 0.01390574, 0.01336759, 0.01288876,
+       0.01246099, 0.01207757, 0.01173297, 0.01142257, 0.01114254,
+       0.01088962, 0.01066107, 0.01045456, 0.01026809, 0.01009996,
+       0.00994869, 0.00981303, 0.00969188, 0.00958431, 0.00948952,
+       0.00940683, 0.00933564, 0.00927547, 0.00922593, 0.00918667,
+       0.00915744, 0.00913806, 0.0091284 ])
+2026-05-11 03:42:58,893 [INFO] num_paired_subset_sizes = 43
+2026-05-11 03:42:58,894 [INFO] weight_left = np.float64(0.9999999999999997)
+2026-05-11 03:43:01,063 [INFO] np.sum(w_aug) = np.float64(86.99999999999997)
+2026-05-11 03:43:01,063 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999993)
+2026-05-11 03:43:01,063 [INFO] phi = array([   0.        ,    0.        ,  -11.92961537,    0.        ,
+         13.19271883,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  291.15631137,    0.        , -213.36230457,
+          0.        ,    0.        ,  -81.20106633,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   53.18587775,    0.        ,
+          0.        , -102.10726852,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        146.14228349,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         12.6811324 ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -18.02600884,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ])
+2026-05-11 03:43:01,095 [INFO] num_full_subsets = 0
+2026-05-11 03:43:01,095 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:43:01,095 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:01,095 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:03,236 [INFO] np.sum(w_aug) = np.float64(85.99999999999999)
+2026-05-11 03:43:03,236 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:43:03,236 [INFO] phi = array([   0.        ,    7.9647689 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        , -301.32241889,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   77.03067802,
+        140.10981115,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        403.27806011,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   64.2476588 ,    0.        ,
+          0.        ,    0.        ,    0.        ,   24.92300291,
+         -5.20210327,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   19.45867257,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  106.46858786,    0.        ,
+          0.        ,    0.        ])
+2026-05-11 03:43:03,273 [INFO] num_full_subsets = 0
+2026-05-11 03:43:03,273 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:03,274 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:03,275 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:05,390 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:43:05,390 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:05,390 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  50.00364328,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  87.26878911, 285.20785633,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+       180.94892268,   0.        ,   0.        ,   0.        ,
+        25.23959314,   0.        ,   0.        , 214.69219797,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        , 258.58308938,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        22.39815632,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  32.59247079,  39.55062436,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ])
+2026-05-11 03:43:05,423 [INFO] num_full_subsets = 0
+2026-05-11 03:43:05,423 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:43:05,424 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:43:05,425 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:43:07,567 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:43:07,567 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:07,567 [INFO] phi = array([-3.74499390e+01,  0.00000000e+00, -2.52227374e+01,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00, -1.24064577e+02,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  1.28371402e+02,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  5.50608006e+01,
+       -2.77154746e+02,  4.14623450e+01, -1.37242961e+02,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00, -2.50637200e-01,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00,  0.00000000e+00,  0.00000000e+00,
+        0.00000000e+00,  0.00000000e+00, -9.91598474e+00,  0.00000000e+00])
+2026-05-11 03:43:07,602 [INFO] num_full_subsets = 0
+2026-05-11 03:43:07,603 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:43:07,603 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:43:07,604 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:43:09,821 [INFO] np.sum(w_aug) = np.float64(84.00000000000001)
+2026-05-11 03:43:09,821 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999999)
+2026-05-11 03:43:09,821 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        64.10658444,  57.52429745,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  21.04222152,
+         0.        ,  99.40669468,   0.        ,   0.        ,
+         0.        ,   4.41943082, 564.77156134,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  75.69298589,  67.12959001,   0.        ,
+        74.75221278,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  12.58691871,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ])
+2026-05-11 03:43:09,854 [INFO] num_full_subsets = 0
+2026-05-11 03:43:09,854 [INFO] remaining_weight_vector = array([0.20038938, 0.10138749, 0.06840601, 0.05193018, 0.04205703,
+       0.03548562, 0.03080126, 0.02729663, 0.02457878, 0.02241197,
+       0.02064618, 0.01918142, 0.01794847, 0.01689791, 0.01599352,
+       0.01520812, 0.01452097, 0.01391593, 0.01338028, 0.01290386,
+       0.01247846, 0.01209737, 0.01175507, 0.01144697, 0.01116924,
+       0.01091865, 0.01069247, 0.01048836, 0.01030435, 0.01013875,
+       0.00999009, 0.00985712, 0.00973876, 0.0096341 , 0.00954235,
+       0.00946283, 0.00939498, 0.00933832, 0.00929247, 0.00925712,
+       0.00923203, 0.00921704, 0.00921206])
+2026-05-11 03:43:09,855 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:09,856 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:12,022 [INFO] np.sum(w_aug) = np.float64(85.99999999999997)
+2026-05-11 03:43:12,022 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:12,022 [INFO] phi = array([   0.        ,    0.        , 1485.78155835,    0.        ,
+          0.        ,    0.        ,   60.35698685,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   92.07973093,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         71.93241853,   41.55754431,    0.        ,    0.        ,
+          0.        ,   65.59621714,    0.        ,   34.75326174,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  144.03190985,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  153.36005184,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  134.10940772,
+          0.        ,    0.        ])
+2026-05-11 03:43:12,054 [INFO] num_full_subsets = 0
+2026-05-11 03:43:12,054 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:12,054 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:12,054 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:14,244 [INFO] np.sum(w_aug) = np.float64(85.0)
+2026-05-11 03:43:14,244 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:14,244 [INFO] phi = array([   0.        ,    0.        ,  -87.50696081,  134.69869467,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   43.6102176 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   52.61957082,  -37.89380089,    0.        ,
+          0.        ,    0.        ,    0.        ,  129.53676131,
+          0.        ,    0.        ,    0.        ,    0.        ,
+        118.03872206,    0.        ,    0.        ,    0.        ,
+          0.        ,  -68.09023303,    0.        , -111.95690391,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   73.99918216,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:43:14,278 [INFO] num_full_subsets = 0
+2026-05-11 03:43:14,278 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:14,279 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:14,280 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:16,401 [INFO] np.sum(w_aug) = np.float64(84.99999999999997)
+2026-05-11 03:43:16,401 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:16,403 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  46.74211684,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  69.76438201, 184.25350606,
+         0.        ,  96.2984853 ,   0.        ,   0.        ,
+       136.8726467 ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  47.67996406,   0.        ,   0.        ,
+         0.        ,   0.        ,  68.39834155,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        33.54173912,  67.99648688,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,  79.10562097,   0.        ,
+         0.        ])
+2026-05-11 03:43:16,444 [INFO] num_full_subsets = 0
+2026-05-11 03:43:16,445 [INFO] remaining_weight_vector = array([0.20136745, 0.10191157, 0.06877983, 0.05222968, 0.04231265,
+       0.0357126 , 0.03100835, 0.02748931, 0.02476074, 0.02258581,
+       0.02081382, 0.01934433, 0.0181078 , 0.01705459, 0.01614831,
+       0.01536167, 0.01467384, 0.0140686 , 0.0135332 , 0.01305742,
+       0.01263303, 0.0122533 , 0.01191269, 0.0116066 , 0.01133119,
+       0.01108322, 0.01085997, 0.01065912, 0.01047868, 0.01031697,
+       0.01017255, 0.01004417, 0.00993078, 0.00983147, 0.00974548,
+       0.00967216, 0.00961098, 0.0095615 , 0.00952336, 0.00949631,
+       0.00948015, 0.00947477])
+2026-05-11 03:43:16,445 [INFO] num_paired_subset_sizes = 41
+2026-05-11 03:43:16,446 [INFO] weight_left = np.float64(1.0)
+2026-05-11 03:43:18,538 [INFO] np.sum(w_aug) = np.float64(84.0)
+2026-05-11 03:43:18,538 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:18,538 [INFO] phi = array([  0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,  15.65132939,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        , 187.76886133,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,  86.80960551,
+         0.        ,  69.69121549,   0.        ,   0.        ,
+         0.        ,   0.        , 164.11562486,   0.        ,
+        96.97847197,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+         0.        ,   0.        ,   0.        ,   0.        ,
+        70.24190564,   0.        ,   0.        ,   0.        ,
+         0.        , 145.98028032,   0.        ,   0.        ,
+        59.13832598,   0.        ,   0.        ,   0.        ,
+         0.        ,  38.31423988,   0.        ,   0.        ])
+2026-05-11 03:43:18,571 [INFO] num_full_subsets = 0
+2026-05-11 03:43:18,571 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:18,572 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:18,574 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:20,746 [INFO] np.sum(w_aug) = np.float64(85.0)
+2026-05-11 03:43:20,746 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:43:20,749 [INFO] phi = array([   0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    4.69846526,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        , -231.30632832,   46.45780367,    0.        ,
+        206.84238661,   26.95878432,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   62.26504681,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   46.40787774,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   25.76102166,    0.        ,   22.06323784,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   -4.81350072,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:43:20,780 [INFO] num_full_subsets = 0
+2026-05-11 03:43:20,781 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:20,781 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:20,782 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:22,855 [INFO] np.sum(w_aug) = np.float64(84.99999999999999)
+2026-05-11 03:43:22,855 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999997)
+2026-05-11 03:43:22,855 [INFO] phi = array([   0.        ,    0.        , 1578.06321459,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,  128.6515629 ,    0.        ,  170.11897801,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   87.80407139,
+         13.22980322,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,  182.62937761,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   67.47965601,    0.        ,
+          0.        ,   33.55370362,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+         76.24381057,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   30.06362886,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:43:22,888 [INFO] num_full_subsets = 0
+2026-05-11 03:43:22,888 [INFO] remaining_weight_vector = array([0.20181695, 0.10212424, 0.06891311, 0.05232291, 0.04238156,
+       0.03576503, 0.03104876, 0.02752049, 0.02478454, 0.0226035 ,
+       0.02082632, 0.01935231, 0.01811178, 0.01705495, 0.01614536,
+       0.01535564, 0.0146649 , 0.0140569 , 0.01351884, 0.01304048,
+       0.01261356, 0.01223133, 0.01188824, 0.01157966, 0.01130175,
+       0.01105125, 0.01082543, 0.01062194, 0.01043881, 0.01027432,
+       0.01012702, 0.00999565, 0.00987915, 0.0097766 , 0.00968721,
+       0.00961033, 0.0095454 , 0.00949195, 0.00944962, 0.00941812,
+       0.00939724, 0.00938684])
+2026-05-11 03:43:22,889 [INFO] num_paired_subset_sizes = 42
+2026-05-11 03:43:22,891 [INFO] weight_left = np.float64(0.9999999999999999)
+2026-05-11 03:43:25,049 [INFO] np.sum(w_aug) = np.float64(84.99999999999997)
+2026-05-11 03:43:25,049 [INFO] np.sum(self.kernelWeights) = np.float64(0.9999999999999996)
+2026-05-11 03:43:25,049 [INFO] phi = array([ -46.63667714,    0.        ,  -39.63230767,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  277.98642633,
+          0.        ,    0.        ,  -65.81719092,    0.        ,
+       -188.16303283,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -26.02051377,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,  -60.25348889,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,   67.46624604,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,   75.4847724 ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ,   22.1560906 ,    0.        ,    0.        ,
+          0.        ,    0.        ,    0.        ,    0.        ,
+          0.        ])
+2026-05-11 03:43:25,633 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\09_rsf_shap/(png|pdf)
+2026-05-11 03:43:26,197 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\10_rsf_survival_curves/(png|pdf)
+2026-05-11 03:43:27,104 [INFO] XGBoost-Cox fitted in 0.86s
+2026-05-11 03:43:27,237 [INFO] XGBoost-Cox                          C-index=0.5933  IBS=0.1715  train=0.9s
+2026-05-11 03:43:27,587 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\07c_xgb_importance/(png|pdf)
+2026-05-11 03:43:27,775 [INFO]   epoch   0 | train=166.5499
+2026-05-11 03:43:31,331 [INFO] DeepSurv early stop at epoch 20
+2026-05-11 03:43:31,354 [INFO] DeepSurv fitted in 3.76s
+2026-05-11 03:43:31,463 [INFO] DeepSurv                             C-index=0.5621  IBS=0.1649  train=3.8s
+2026-05-11 03:43:47,923 [INFO] ExtraSurvivalTrees fitted in 16.46s
+2026-05-11 03:44:01,016 [INFO] ExtraSurvivalTrees                   C-index=0.4343  IBS=0.1642  train=16.5s
+2026-05-11 03:44:34,206 [INFO] DeepHit fitted in 10.13s
+2026-05-11 03:44:34,401 [INFO] DeepHit                              C-index=0.5124  IBS=0.2645  train=10.1s
+2026-05-11 03:44:34,427 [INFO] Metrics table -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\outputs\metrics_table.csv
+2026-05-11 03:44:34,661 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\05_model_comparison_cindex/(png|pdf)
+2026-05-11 03:44:34,858 [INFO] Saved figure -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures\06_training_times/(png|pdf)
+2026-05-11 03:44:34,858 [INFO] 
+Done in 1051.3s  |  outputs -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\outputs  |  figures -> C:\Users\user\Desktop\Thesis\test_models3\test_model_only_valid\figures
